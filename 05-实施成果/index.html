@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+  <title>ClassFlow 离线优化演示</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main style="max-width:850px;margin:8vh auto;padding:24px;font-family:system-ui;line-height:1.7">
+    <h1>ClassFlow 离线优化演示</h1>
+    <p>本页使用虚构名单和本地模拟互动。右下角悬浮条提供名单、互动、弹幕、练习与离线归档入口。</p>
+    <h2>名单校验</h2>
+    <p>打开名单，选择重新导入，上传<a href="测试数据/含错误的导入样例.csv" download>含错误的 CSV 样例</a>。解析后可查看重复学号、非法学号和专业默认值提示。</p>
+    <h2>答题统计</h2>
+    <p>打开互动，选择教师，课堂号填写 DEMO，昵称任填虚构称呼，演示口令为 DEMO。进入后在已发布题目中点击答题统计，可查看 40 份模拟答卷并导出 CSV。</p>
+    <p>演示口令仅用于本地角色切换。模拟云端数据仅在当前页面内存中保存，刷新后重置。名单存储在本浏览器的独立演示键中。</p>
+  </main>
+  <script src="demo-data.js"></script>
+  <script src="classflow-enhancements.js"></script>
+  <script src="classflow-cloud.js"></script>
+  <script src="classflow.js"></script>
+</body>
+</html>
