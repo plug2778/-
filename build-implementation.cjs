@@ -11,6 +11,8 @@ function replaceBetween(start, end, replacement){
   s = s.slice(0,a) + replacement + s.slice(b);
 }
 s = s.replaceAll("isad_classflow_", "demo_isad_classflow_");
+s = s.replace('var f = state.modal.querySelectorAll(\'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]\');',
+  'var f = Array.prototype.filter.call(state.modal.querySelectorAll(\'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]\'), function(el){ return el.getClientRects().length > 0; });');
 replaceBetween('  function baseHref()', '  function isHomepage()', `
   function baseHref(){ return "https://dsdh-ar.github.io/ISAD/html教材/"; }
 `);
@@ -24,7 +26,7 @@ s = s.replace('return {header:header, rows:rows, hasHeader:hasHeader, delimiter:
       rowNumbers:sourceLines.slice(hasHeader ? 1 : 0).map(function(item){ return item.number; })};`);
 replaceBetween('  function loadFromRepo(silent)', '  /* ---------------- 悬浮条', `
   function loadFromRepo(silent){
-    var data = {课程:"离线演示", 学生:window.ClassFlowDemoData.roster.slice(0,30)};
+    var data = {课程:"离线演示", 学生:window.ClassFlowDemoData.roster.slice()};
     state.roster = data; saveLocal(); refreshRosterRows();
     if(!silent) toast("已载入虚构演示名单");
     return Promise.resolve(data.学生.length);
@@ -140,8 +142,78 @@ replaceBetween('  function showImportSuccess(', '  function statsHtml()', `
       '<button class="cf-btn ghost" data-cf-modal="close">关闭</button>';
   }
 `);
+// 教师端的可复现点名与脱敏归档入口。
+s = s.replace('<h4 class="cf-h4">发布随堂题</h4>',
+  '<div class="cf-tools-extra"><button type="button" class="cf-btn" id="cfDrawOpen">随机点名</button> ' +
+  '<button type="button" class="cf-btn ghost" id="cfArchiveOpen">导出脱敏归档</button></div><h4 class="cf-h4">发布随堂题</h4>');
+s = s.replace('    openModal("课堂互动 · 教师端", body, foot);',
+  '    openModal("课堂互动 · 教师端", body, foot);\n' +
+  '    byId("cfDrawOpen").onclick = openDraw; byId("cfArchiveOpen").onclick = openArchive;');
+s = s.replace('  function openTeacherPanel(id){', `
+  function downloadEvidence(name, data){
+    var url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)], {type:"application/json"}));
+    var a = document.createElement("a"); a.href=url; a.download=name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); },1000);
+  }
+  function openDraw(){
+    var api=window.ClassFlowLearningTools, order=[], cursor=0, audit=null, people={};
+    openModal("可复现随机点名",
+      '<p>仅从正常、迟到、早退的名单中抽取，每轮不重复。种子请勿填写个人信息。</p>' +
+      '<label class="cf-field"><span>随机种子</span><input id="cfDrawSeed" maxlength="64" value="课堂演示-01"></label>' +
+      '<button class="cf-btn" id="cfDrawStart" type="button">开始新一轮</button> ' +
+      '<button class="cf-btn" id="cfDrawNext" type="button" disabled>抽取下一位</button>' +
+      '<p id="cfDrawResult" role="status">请先开始一轮。</p>',
+      '<button class="cf-btn ghost" id="cfDrawSave" type="button" disabled>导出点名记录</button>' +
+      '<button class="cf-btn ghost" data-cf-modal="liveBack" type="button">返回教师端</button>');
+    byId("cfDrawStart").onclick=function(){
+      var seed=byId("cfDrawSeed").value.trim();
+      if(!seed){ toast("请输入种子","warn"); return; }
+      var roster=state.roster.学生.slice().sort(function(a,b){return trim(a.学号).localeCompare(trim(b.学号),"en");});
+      people={}; var ids=[];
+      roster.forEach(function(s,i){
+        var id="P"+String(i+1).padStart(3,"0");
+        if(["正常","迟到","早退"].indexOf(s.状态 || "正常")<0) return;
+        ids.push(id); people[id]=s.姓名;
+      });
+      order=api.drawOrder(ids,seed); cursor=0;
+      audit={algorithm:api.ALGORITHM,seed:seed,eligible_ids:ids.slice().sort(),drawn_ids:[]};
+      byId("cfDrawResult").textContent="本轮可抽取 "+order.length+" 人。";
+      byId("cfDrawNext").disabled=!order.length; byId("cfDrawSave").disabled=false;
+    };
+    byId("cfDrawSeed").oninput=function(){
+      audit=null; order=[]; cursor=0;
+      byId("cfDrawNext").disabled=true; byId("cfDrawSave").disabled=true;
+      byId("cfDrawResult").textContent="种子已变更，请开始新一轮。";
+    };
+    byId("cfDrawNext").onclick=function(){
+      if(!audit || cursor>=order.length) return;
+      var id=order[cursor++]; audit.drawn_ids.push(id);
+      byId("cfDrawResult").textContent="第 "+cursor+" 位："+people[id]+"（"+id+"）";
+      byId("cfDrawNext").disabled=cursor>=order.length;
+    };
+    byId("cfDrawSave").onclick=function(){ if(audit) downloadEvidence("点名记录.json",audit); };
+  }
+  function openArchive(){
+    openModal("脱敏课堂归档",
+      '<p>生成供人工复核的 JSON。自由文本仍可能含个人信息，请检查后再写入仓库。</p>' +
+      '<label class="cf-field"><span>场次代号</span><input id="cfArchiveSession" value="demo-01" maxlength="64"></label>' +
+      '<button type="button" class="cf-btn" id="cfArchiveSave">生成归档 JSON</button>',
+      '<button type="button" class="cf-btn ghost" data-cf-modal="liveBack">返回教师端</button>');
+    byId("cfArchiveSave").onclick=function(){
+      try{
+        var snapshot=cloud().exportSnapshot();
+        snapshot.session=byId("cfArchiveSession").value.trim(); snapshot.roster=state.roster.学生;
+        var bundle=window.ClassFlowLearningTools.buildArchive(snapshot);
+        downloadEvidence("课堂归档-"+bundle.room+"-"+bundle.session+".json",bundle);
+        toast("已生成归档，请检查自由文本");
+      }catch(e){toast(e.message,"warn");}
+    };
+  }
+  function openTeacherPanel(id){`);
 // 保持原导入成功面板中的操作为离线语义。
 s = s.replaceAll("上传到线上仓库", "离线归档")
+  .replaceAll("离线归档后全班可见", "离线归档仅保存在本机")
   .replaceAll("用有写权限的 GitHub 令牌即可把", "离线归档仅保存于本浏览器，文件")
   .replaceAll("直接提交到 main 分支", "保存至本地");
 fs.writeFileSync(path.join(out,"classflow.js"), s);

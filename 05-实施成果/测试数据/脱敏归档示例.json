@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "room": "DEMO",
+  "session": "demo-01",
+  "files": {
+    "roster.json": [
+      {
+        "participant_id": "P001",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P002",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P003",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P004",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P005",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P006",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P007",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P008",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P009",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P010",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P011",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P012",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P013",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P014",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P015",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P016",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P017",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P018",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P019",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P020",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P021",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P022",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P023",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P024",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P025",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P026",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P027",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P028",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P029",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P030",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P031",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P032",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P033",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P034",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P035",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P036",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P037",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P038",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P039",
+        "attendance": "正常"
+      },
+      {
+        "participant_id": "P040",
+        "attendance": "正常"
+      }
+    ],
+    "messages.json": [
+      {
+        "message_id": "1",
+        "participant_id": "P001",
+        "created_at": "2026-12-01T08:00:00Z",
+        "content": "欢迎进入虚构课堂"
+      }
+    ],
+    "questions.json": [
+      {
+        "question_id": "1",
+        "stem": "信息系统需求分析的主要产出是什么？",
+        "options": [
+          "需求说明书",
+          "源代码",
+          "测试报告",
+          "部署日志"
+        ],
+        "published_at": "2026-12-01T08:00:00Z"
+      }
+    ],
+    "answers.json": [
+      {
+        "answer_id": "1",
+        "question_id": "1",
+        "participant_id": "P001",
+        "choice": 1,
+        "created_at": "2026-12-01T08:00:00.000Z"
+      },
+      {
+        "answer_id": "2",
+        "question_id": "1",
+        "participant_id": "P002",
+        "choice": 3,
+        "created_at": "2026-12-01T08:01:00.000Z"
+      },
+      {
+        "answer_id": "3",
+        "question_id": "1",
+        "participant_id": "P003",
+        "choice": 0,
+        "created_at": "2026-12-01T08:02:00.000Z"
+      },
+      {
+        "answer_id": "4",
+        "question_id": "1",
+        "participant_id": "P004",
+        "choice": 0,
+        "created_at": "2026-12-01T08:03:00.000Z"
+      },
+      {
+        "answer_id": "5",
+        "question_id": "1",
+        "participant_id": "P005",
+        "choice": 0,
+        "created_at": "2026-12-01T08:04:00.000Z"
+      },
+      {
+        "answer_id": "6",
+        "question_id": "1",
+        "participant_id": "P006",
+        "choice": 3,
+        "created_at": "2026-12-01T08:05:00.000Z"
+      },
+      {
+        "answer_id": "7",
+        "question_id": "1",
+        "participant_id": "P007",
+        "choice": 3,
+        "created_at": "2026-12-01T08:06:00.000Z"
+      },
+      {
+        "answer_id": "8",
+        "question_id": "1",
+        "participant_id": "P008",
+        "choice": 0,
+        "created_at": "2026-12-01T08:07:00.000Z"
+      },
+      {
+        "answer_id": "9",
+        "question_id": "1",
+        "participant_id": "P009",
+        "choice": 0,
+        "created_at": "2026-12-01T08:08:00.000Z"
+      },
+      {
+        "answer_id": "10",
+        "question_id": "1",
+        "participant_id": "P010",
+        "choice": 0,
+        "created_at": "2026-12-01T08:09:00.000Z"
+      },
+      {
+        "answer_id": "11",
+        "question_id": "1",
+        "participant_id": "P011",
+        "choice": 2,
+        "created_at": "2026-12-01T08:10:00.000Z"
+      },
+      {
+        "answer_id": "12",
+        "question_id": "1",
+        "participant_id": "P012",
+        "choice": 0,
+        "created_at": "2026-12-01T08:11:00.000Z"
+      },
+      {
+        "answer_id": "13",
+        "question_id": "1",
+        "participant_id": "P013",
+        "choice": 0,
+        "created_at": "2026-12-01T08:12:00.000Z"
+      },
+      {
+        "answer_id": "14",
+        "question_id": "1",
+        "participant_id": "P014",
+        "choice": 0,
+        "created_at": "2026-12-01T08:13:00.000Z"
+      },
+      {
+        "answer_id": "15",
+        "question_id": "1",
+        "participant_id": "P015",
+        "choice": 0,
+        "created_at": "2026-12-01T08:14:00.000Z"
+      },
+      {
+        "answer_id": "16",
+        "question_id": "1",
+        "participant_id": "P016",
+        "choice": 0,
+        "created_at": "2026-12-01T08:15:00.000Z"
+      },
+      {
+        "answer_id": "17",
+        "question_id": "1",
+        "participant_id": "P017",
+        "choice": 1,
+        "created_at": "2026-12-01T08:16:00.000Z"
+      },
+      {
+        "answer_id": "18",
+        "question_id": "1",
+        "participant_id": "P018",
+        "choice": 0,
+        "created_at": "2026-12-01T08:17:00.000Z"
+      },
+      {
+        "answer_id": "19",
+        "question_id": "1",
+        "participant_id": "P019",
+        "choice": 2,
+        "created_at": "2026-12-01T08:18:00.000Z"
+      },
+      {
+        "answer_id": "20",
+        "question_id": "1",
+        "participant_id": "P020",
+        "choice": 0,
+        "created_at": "2026-12-01T08:19:00.000Z"
+      },
+      {
+        "answer_id": "21",
+        "question_id": "1",
+        "participant_id": "P021",
+        "choice": 0,
+        "created_at": "2026-12-01T08:20:00.000Z"
+      },
+      {
+        "answer_id": "22",
+        "question_id": "1",
+        "participant_id": "P022",
+        "choice": 1,
+        "created_at": "2026-12-01T08:21:00.000Z"
+      },
+      {
+        "answer_id": "23",
+        "question_id": "1",
+        "participant_id": "P023",
+        "choice": 0,
+        "created_at": "2026-12-01T08:22:00.000Z"
+      },
+      {
+        "answer_id": "24",
+        "question_id": "1",
+        "participant_id": "P024",
+        "choice": 0,
+        "created_at": "2026-12-01T08:23:00.000Z"
+      },
+      {
+        "answer_id": "25",
+        "question_id": "1",
+        "participant_id": "P025",
+        "choice": 2,
+        "created_at": "2026-12-01T08:24:00.000Z"
+      },
+      {
+        "answer_id": "26",
+        "question_id": "1",
+        "participant_id": "P026",
+        "choice": 0,
+        "created_at": "2026-12-01T08:25:00.000Z"
+      },
+      {
+        "answer_id": "27",
+        "question_id": "1",
+        "participant_id": "P027",
+        "choice": 1,
+        "created_at": "2026-12-01T08:26:00.000Z"
+      },
+      {
+        "answer_id": "28",
+        "question_id": "1",
+        "participant_id": "P028",
+        "choice": 0,
+        "created_at": "2026-12-01T08:27:00.000Z"
+      },
+      {
+        "answer_id": "29",
+        "question_id": "1",
+        "participant_id": "P029",
+        "choice": 0,
+        "created_at": "2026-12-01T08:28:00.000Z"
+      },
+      {
+        "answer_id": "30",
+        "question_id": "1",
+        "participant_id": "P030",
+        "choice": 0,
+        "created_at": "2026-12-01T08:29:00.000Z"
+      },
+      {
+        "answer_id": "31",
+        "question_id": "1",
+        "participant_id": "P031",
+        "choice": 0,
+        "created_at": "2026-12-01T08:30:00.000Z"
+      },
+      {
+        "answer_id": "32",
+        "question_id": "1",
+        "participant_id": "P032",
+        "choice": 3,
+        "created_at": "2026-12-01T08:31:00.000Z"
+      },
+      {
+        "answer_id": "33",
+        "question_id": "1",
+        "participant_id": "P033",
+        "choice": 0,
+        "created_at": "2026-12-01T08:32:00.000Z"
+      },
+      {
+        "answer_id": "34",
+        "question_id": "1",
+        "participant_id": "P034",
+        "choice": 2,
+        "created_at": "2026-12-01T08:33:00.000Z"
+      },
+      {
+        "answer_id": "35",
+        "question_id": "1",
+        "participant_id": "P035",
+        "choice": 0,
+        "created_at": "2026-12-01T08:34:00.000Z"
+      },
+      {
+        "answer_id": "36",
+        "question_id": "1",
+        "participant_id": "P036",
+        "choice": 0,
+        "created_at": "2026-12-01T08:35:00.000Z"
+      },
+      {
+        "answer_id": "37",
+        "question_id": "1",
+        "participant_id": "P037",
+        "choice": 0,
+        "created_at": "2026-12-01T08:36:00.000Z"
+      },
+      {
+        "answer_id": "38",
+        "question_id": "1",
+        "participant_id": "P038",
+        "choice": 0,
+        "created_at": "2026-12-01T08:37:00.000Z"
+      },
+      {
+        "answer_id": "39",
+        "question_id": "1",
+        "participant_id": "P039",
+        "choice": 1,
+        "created_at": "2026-12-01T08:38:00.000Z"
+      },
+      {
+        "answer_id": "40",
+        "question_id": "1",
+        "participant_id": "P040",
+        "choice": 1,
+        "created_at": "2026-12-01T08:39:00.000Z"
+      }
+    ],
+    "statistics.json": [
+      {
+        "question_id": "1",
+        "valid_count": 40,
+        "option_counts": [
+          26,
+          6,
+          4,
+          4
+        ],
+        "accuracy": 0.65
+      }
+    ]
+  }
+}

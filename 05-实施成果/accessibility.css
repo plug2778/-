@@ -1,0 +1,52 @@
+/* ClassFlow 键盘焦点、小屏幕与减少动态效果。 */
+.cf-modal :focus-visible, .cf-dock :focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 3px;
+}
+.cf-modal .cf-btn:focus-visible, .cf-dock button:focus-visible {
+  box-shadow: 0 0 0 2px #fff;
+}
+.cf-tools-extra { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.cf-modal-body { overflow-wrap:anywhere; }
+.cf-modal .cf-btn, .cf-modal-close { min-height:44px; min-width:44px; }
+.cf-modal :disabled { cursor:not-allowed; }
+@media (max-width: 420px) {
+  .cf-modal { padding:8px; }
+  .cf-modal-card { width:100%; max-width:100%; max-height:calc(100dvh - 16px); }
+  .cf-modal-head, .cf-modal-body, .cf-modal-foot { padding:10px 12px; }
+  .cf-modal-foot { gap:6px; }
+  .cf-modal-foot .cf-btn {
+    flex:1 1 125px; min-width:112px; white-space:normal; word-break:normal;
+    overflow-wrap:normal; text-align:center;
+  }
+  .cf-modal input:not([type=radio]):not([type=checkbox]), .cf-modal textarea, .cf-modal select { font-size:16px; max-width:100%; }
+  .cf-modal .cf-table-scroll { max-width:100%; overflow-x:auto; }
+  .cf-table-scroll:has(#cfRosterRows) .cf-table,
+  .cf-table-scroll:has(#cfRosterRows) tbody { display:block; width:100%; min-width:0; }
+  .cf-table-scroll:has(#cfRosterRows) thead { display:none; }
+  #cfRosterRows tr {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    border:1px solid #bed1d8; border-radius:8px; margin:8px 0; padding:6px;
+  }
+  #cfRosterRows td { display:block; min-width:0; border:0; padding:5px; }
+  #cfRosterRows td::before { display:block; font-size:12px; color:#34515e; font-weight:600; }
+  #cfRosterRows td:nth-child(1)::before { content:"序号"; }
+  #cfRosterRows td:nth-child(2)::before { content:"学号"; }
+  #cfRosterRows td:nth-child(3)::before { content:"姓名"; }
+  #cfRosterRows td:nth-child(4)::before { content:"专业"; }
+  #cfRosterRows td:nth-child(5)::before { content:"状态"; }
+  #cfRosterRows td:nth-child(6)::before { content:"备注"; }
+  #cfRosterRows td.cf-empty { grid-column:1/-1; }
+  #cfRosterRows td.cf-empty::before { content:none; }
+  #cfRosterRows select, #cfRosterRows input { width:100%; min-width:0; }
+  .cf-dock { right:8px; bottom:8px; max-width:calc(100vw - 16px); }
+  .cf-tools { flex-wrap:wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf-modal *, .cf-dock *, .cf-danmaku * {
+    animation-duration:0.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}

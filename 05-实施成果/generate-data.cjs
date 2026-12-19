@@ -9,7 +9,8 @@ const roster = Array.from({length:40}, (_,i)=>({
   专业:majors[Math.floor(random()*majors.length)], 状态:"正常", 备注:""
 }));
 const answers = roster.map((s,i)=>({id:i+1, participant_id:"P"+String(i+1).padStart(3,"0"),
-  question_id:1, choice:random()<0.7 ? 0 : 1+Math.floor(random()*3)}));
+  question_id:1, choice:random()<0.7 ? 0 : 1+Math.floor(random()*3),
+  created_at:new Date(Date.UTC(2026,11,1,8,i)).toISOString()}));
 const importRows = roster.map(s=>({...s}));
 importRows[3].学号 = importRows[2].学号;
 importRows[5].学号 = "非法编号";

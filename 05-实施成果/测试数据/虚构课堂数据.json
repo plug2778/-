@@ -327,241 +327,281 @@
       "id": 1,
       "participant_id": "P001",
       "question_id": 1,
-      "choice": 1
+      "choice": 1,
+      "created_at": "2026-12-01T08:00:00.000Z"
     },
     {
       "id": 2,
       "participant_id": "P002",
       "question_id": 1,
-      "choice": 3
+      "choice": 3,
+      "created_at": "2026-12-01T08:01:00.000Z"
     },
     {
       "id": 3,
       "participant_id": "P003",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:02:00.000Z"
     },
     {
       "id": 4,
       "participant_id": "P004",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:03:00.000Z"
     },
     {
       "id": 5,
       "participant_id": "P005",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:04:00.000Z"
     },
     {
       "id": 6,
       "participant_id": "P006",
       "question_id": 1,
-      "choice": 3
+      "choice": 3,
+      "created_at": "2026-12-01T08:05:00.000Z"
     },
     {
       "id": 7,
       "participant_id": "P007",
       "question_id": 1,
-      "choice": 3
+      "choice": 3,
+      "created_at": "2026-12-01T08:06:00.000Z"
     },
     {
       "id": 8,
       "participant_id": "P008",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:07:00.000Z"
     },
     {
       "id": 9,
       "participant_id": "P009",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:08:00.000Z"
     },
     {
       "id": 10,
       "participant_id": "P010",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:09:00.000Z"
     },
     {
       "id": 11,
       "participant_id": "P011",
       "question_id": 1,
-      "choice": 2
+      "choice": 2,
+      "created_at": "2026-12-01T08:10:00.000Z"
     },
     {
       "id": 12,
       "participant_id": "P012",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:11:00.000Z"
     },
     {
       "id": 13,
       "participant_id": "P013",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:12:00.000Z"
     },
     {
       "id": 14,
       "participant_id": "P014",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:13:00.000Z"
     },
     {
       "id": 15,
       "participant_id": "P015",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:14:00.000Z"
     },
     {
       "id": 16,
       "participant_id": "P016",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:15:00.000Z"
     },
     {
       "id": 17,
       "participant_id": "P017",
       "question_id": 1,
-      "choice": 1
+      "choice": 1,
+      "created_at": "2026-12-01T08:16:00.000Z"
     },
     {
       "id": 18,
       "participant_id": "P018",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:17:00.000Z"
     },
     {
       "id": 19,
       "participant_id": "P019",
       "question_id": 1,
-      "choice": 2
+      "choice": 2,
+      "created_at": "2026-12-01T08:18:00.000Z"
     },
     {
       "id": 20,
       "participant_id": "P020",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:19:00.000Z"
     },
     {
       "id": 21,
       "participant_id": "P021",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:20:00.000Z"
     },
     {
       "id": 22,
       "participant_id": "P022",
       "question_id": 1,
-      "choice": 1
+      "choice": 1,
+      "created_at": "2026-12-01T08:21:00.000Z"
     },
     {
       "id": 23,
       "participant_id": "P023",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:22:00.000Z"
     },
     {
       "id": 24,
       "participant_id": "P024",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:23:00.000Z"
     },
     {
       "id": 25,
       "participant_id": "P025",
       "question_id": 1,
-      "choice": 2
+      "choice": 2,
+      "created_at": "2026-12-01T08:24:00.000Z"
     },
     {
       "id": 26,
       "participant_id": "P026",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:25:00.000Z"
     },
     {
       "id": 27,
       "participant_id": "P027",
       "question_id": 1,
-      "choice": 1
+      "choice": 1,
+      "created_at": "2026-12-01T08:26:00.000Z"
     },
     {
       "id": 28,
       "participant_id": "P028",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:27:00.000Z"
     },
     {
       "id": 29,
       "participant_id": "P029",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:28:00.000Z"
     },
     {
       "id": 30,
       "participant_id": "P030",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:29:00.000Z"
     },
     {
       "id": 31,
       "participant_id": "P031",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:30:00.000Z"
     },
     {
       "id": 32,
       "participant_id": "P032",
       "question_id": 1,
-      "choice": 3
+      "choice": 3,
+      "created_at": "2026-12-01T08:31:00.000Z"
     },
     {
       "id": 33,
       "participant_id": "P033",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:32:00.000Z"
     },
     {
       "id": 34,
       "participant_id": "P034",
       "question_id": 1,
-      "choice": 2
+      "choice": 2,
+      "created_at": "2026-12-01T08:33:00.000Z"
     },
     {
       "id": 35,
       "participant_id": "P035",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:34:00.000Z"
     },
     {
       "id": 36,
       "participant_id": "P036",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:35:00.000Z"
     },
     {
       "id": 37,
       "participant_id": "P037",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:36:00.000Z"
     },
     {
       "id": 38,
       "participant_id": "P038",
       "question_id": 1,
-      "choice": 0
+      "choice": 0,
+      "created_at": "2026-12-01T08:37:00.000Z"
     },
     {
       "id": 39,
       "participant_id": "P039",
       "question_id": 1,
-      "choice": 1
+      "choice": 1,
+      "created_at": "2026-12-01T08:38:00.000Z"
     },
     {
       "id": 40,
       "participant_id": "P040",
       "question_id": 1,
-      "choice": 1
+      "choice": 1,
+      "created_at": "2026-12-01T08:39:00.000Z"
     }
   ],
   "importRows": [

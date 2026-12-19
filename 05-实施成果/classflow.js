@@ -326,7 +326,7 @@
   }
 
   function loadFromRepo(silent){
-    var data = {课程:"离线演示", 学生:window.ClassFlowDemoData.roster.slice(0,30)};
+    var data = {课程:"离线演示", 学生:window.ClassFlowDemoData.roster.slice()};
     state.roster = data; saveLocal(); refreshRosterRows();
     if(!silent) toast("已载入虚构演示名单");
     return Promise.resolve(data.学生.length);
@@ -416,7 +416,7 @@
       if(!state.modal || state.modal.hidden) return;
       if(e.key === "Escape"){ closeModal(); return; }
       if(e.key !== "Tab") return;
-      var f = state.modal.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]');
+      var f = Array.prototype.filter.call(state.modal.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]'), function(el){ return el.getClientRects().length > 0; });
       if(!f.length) return;
       var first = f[0], last = f[f.length - 1];
       if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
@@ -681,7 +681,7 @@
         "<th>序号</th><th>学号</th><th>姓名</th><th>专业</th><th>状态</th><th>备注</th>" +
       "</tr></thead><tbody id=\"cfRosterRows\">" + rowsHtml() + "</tbody></table></div>" +
       '<p class="cf-sub" id="cfRepoState"></p>' +
-      '<p class="cf-sub">状态与备注保存在本机浏览器；离线归档后全班可见。更新时间：' + esc(state.roster.更新时间 || "—") + "</p>";
+      '<p class="cf-sub">状态与备注保存在本机浏览器；离线归档仅保存在本机。更新时间：' + esc(state.roster.更新时间 || "—") + "</p>";
     var foot =
       '<button type="button" class="cf-btn" data-cf-modal="save">离线归档</button>' +
       '<button type="button" class="cf-btn ghost" data-cf-modal="localSave">写入本地目录</button>' +
@@ -832,11 +832,72 @@
     if(id.role === "teacher") openTeacherPanel(id);
     else openStudentPanel(id);
   }
+
+  function downloadEvidence(name, data){
+    var url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)], {type:"application/json"}));
+    var a = document.createElement("a"); a.href=url; a.download=name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); },1000);
+  }
+  function openDraw(){
+    var api=window.ClassFlowLearningTools, order=[], cursor=0, audit=null, people={};
+    openModal("可复现随机点名",
+      '<p>仅从正常、迟到、早退的名单中抽取，每轮不重复。种子请勿填写个人信息。</p>' +
+      '<label class="cf-field"><span>随机种子</span><input id="cfDrawSeed" maxlength="64" value="课堂演示-01"></label>' +
+      '<button class="cf-btn" id="cfDrawStart" type="button">开始新一轮</button> ' +
+      '<button class="cf-btn" id="cfDrawNext" type="button" disabled>抽取下一位</button>' +
+      '<p id="cfDrawResult" role="status">请先开始一轮。</p>',
+      '<button class="cf-btn ghost" id="cfDrawSave" type="button" disabled>导出点名记录</button>' +
+      '<button class="cf-btn ghost" data-cf-modal="liveBack" type="button">返回教师端</button>');
+    byId("cfDrawStart").onclick=function(){
+      var seed=byId("cfDrawSeed").value.trim();
+      if(!seed){ toast("请输入种子","warn"); return; }
+      var roster=state.roster.学生.slice().sort(function(a,b){return trim(a.学号).localeCompare(trim(b.学号),"en");});
+      people={}; var ids=[];
+      roster.forEach(function(s,i){
+        var id="P"+String(i+1).padStart(3,"0");
+        if(["正常","迟到","早退"].indexOf(s.状态 || "正常")<0) return;
+        ids.push(id); people[id]=s.姓名;
+      });
+      order=api.drawOrder(ids,seed); cursor=0;
+      audit={algorithm:api.ALGORITHM,seed:seed,eligible_ids:ids.slice().sort(),drawn_ids:[]};
+      byId("cfDrawResult").textContent="本轮可抽取 "+order.length+" 人。";
+      byId("cfDrawNext").disabled=!order.length; byId("cfDrawSave").disabled=false;
+    };
+    byId("cfDrawSeed").oninput=function(){
+      audit=null; order=[]; cursor=0;
+      byId("cfDrawNext").disabled=true; byId("cfDrawSave").disabled=true;
+      byId("cfDrawResult").textContent="种子已变更，请开始新一轮。";
+    };
+    byId("cfDrawNext").onclick=function(){
+      if(!audit || cursor>=order.length) return;
+      var id=order[cursor++]; audit.drawn_ids.push(id);
+      byId("cfDrawResult").textContent="第 "+cursor+" 位："+people[id]+"（"+id+"）";
+      byId("cfDrawNext").disabled=cursor>=order.length;
+    };
+    byId("cfDrawSave").onclick=function(){ if(audit) downloadEvidence("点名记录.json",audit); };
+  }
+  function openArchive(){
+    openModal("脱敏课堂归档",
+      '<p>生成供人工复核的 JSON。自由文本仍可能含个人信息，请检查后再写入仓库。</p>' +
+      '<label class="cf-field"><span>场次代号</span><input id="cfArchiveSession" value="demo-01" maxlength="64"></label>' +
+      '<button type="button" class="cf-btn" id="cfArchiveSave">生成归档 JSON</button>',
+      '<button type="button" class="cf-btn ghost" data-cf-modal="liveBack">返回教师端</button>');
+    byId("cfArchiveSave").onclick=function(){
+      try{
+        var snapshot=cloud().exportSnapshot();
+        snapshot.session=byId("cfArchiveSession").value.trim(); snapshot.roster=state.roster.学生;
+        var bundle=window.ClassFlowLearningTools.buildArchive(snapshot);
+        downloadEvidence("课堂归档-"+bundle.room+"-"+bundle.session+".json",bundle);
+        toast("已生成归档，请检查自由文本");
+      }catch(e){toast(e.message,"warn");}
+    };
+  }
   function openTeacherPanel(id){
     var body =
       '<div class="cf-live-head"><span class="cf-badge teacher">教师端</span> 课堂 ' + esc(id.room || cloud().config.defaultRoom) + ' · ' + esc(id.nickname) +
       ' <button type="button" class="cf-btn ghost" data-cf-modal="liveSwitch">切换身份</button></div>' +
-      '<h4 class="cf-h4">发布随堂题</h4>' +
+      '<div class="cf-tools-extra"><button type="button" class="cf-btn" id="cfDrawOpen">随机点名</button> <button type="button" class="cf-btn ghost" id="cfArchiveOpen">导出脱敏归档</button></div><h4 class="cf-h4">发布随堂题</h4>' +
       '<label class="cf-field"><span>题干</span><textarea id="cfQStem" rows="2" maxlength="500" placeholder="例如：需求分析阶段的核心产出是什么？"></textarea></label>' +
       '<label class="cf-field"><span>选项（每行一个，A/B/C/D）</span><textarea id="cfQOpts" rows="4" placeholder="需求规格说明书&#10;项目计划&#10;测试报告&#10;用户手册"></textarea></label>' +
       '<label class="cf-field"><span>正确答案</span><select id="cfQAnswer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label>' +
@@ -845,6 +906,7 @@
       '<h4 class="cf-h4">已发布题目</h4><div id="cfLiveQuestionList" class="cf-live-list"><div class="cf-empty">加载中…</div></div>';
     var foot = '<button type="button" class="cf-btn ghost" data-cf-modal="close">关闭</button>';
     openModal("课堂互动 · 教师端", body, foot);
+    byId("cfDrawOpen").onclick = openDraw; byId("cfArchiveOpen").onclick = openArchive;
     refreshTeacherList();
     var mb = state.modal.querySelector(".cf-modal-body");
     mb.addEventListener("click", function(e){
