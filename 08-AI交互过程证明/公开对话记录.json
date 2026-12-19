@@ -490,8 +490,8 @@
     {
       "sequence": 21,
       "turnStartedAtUTC": "2026-12-19T18:48:24.000Z",
-      "turnCompletedAtUTC": null,
-      "reportedDurationMs": null,
+      "turnCompletedAtUTC": "2026-12-19T18:52:25.000Z",
+      "reportedDurationMs": 240982,
       "messages": [
         {
           "role": "user",
@@ -503,6 +503,30 @@
           "role": "assistant",
           "phase": "commentary",
           "text": "可以。我会更新 D8，将公开对话原文、每轮起止时间和阶段索引打包，并标明这些时间属于会话记录。个人独立工作工时仍需据实补充。"
+        },
+        {
+          "role": "assistant",
+          "phase": "final_answer",
+          "text": "可以，已经打包完成。\n\n**[下载 AI 交互证明包](C:/Users/ct/Documents/ChatGPT/期末上机考试设计/08-AI交互过程证明.zip)**\n\n包含\n\n- AI 对话原文\n- 21 轮会话记录\n- 每轮开始、结束时间\n- 会话耗时 CSV\n- 各阶段对应任务\n- 人机分工与核验说明\n\n**已完成轮次的会话耗时合计约 69.81 分钟。**\n\n该时间不能直接作为你的个人实际工时。当前轮为快照，个人独立工作时间仍需据实填写。\n\n已保存本地 Git 提交 `536510f`，尚未上传 GitHub。"
+        }
+      ]
+    },
+    {
+      "sequence": 22,
+      "turnStartedAtUTC": "2026-12-19T18:54:03.000Z",
+      "turnCompletedAtUTC": null,
+      "reportedDurationMs": null,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            "个人工时在两个小时左右\n"
+          ]
+        },
+        {
+          "role": "assistant",
+          "phase": "commentary",
+          "text": "我会把“个人工时约 2 小时”记为你提供的自述估算，并与会话耗时分开标注。各阶段的具体起止时间没有记录的地方会保留说明。"
         }
       ]
     }
