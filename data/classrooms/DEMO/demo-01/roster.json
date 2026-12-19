@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "room": "DEMO",
+  "session": "demo-01",
+  "records": [
+    {
+      "participant_id": "P001",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P002",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P003",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P004",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P005",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P006",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P007",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P008",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P009",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P010",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P011",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P012",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P013",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P014",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P015",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P016",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P017",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P018",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P019",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P020",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P021",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P022",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P023",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P024",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P025",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P026",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P027",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P028",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P029",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P030",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P031",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P032",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P033",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P034",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P035",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P036",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P037",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P038",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P039",
+      "attendance": "正常"
+    },
+    {
+      "participant_id": "P040",
+      "attendance": "正常"
+    }
+  ]
+}

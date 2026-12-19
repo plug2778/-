@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "room": "DEMO",
+  "session": "demo-01",
+  "records": [
+    {
+      "question_id": "1",
+      "stem": "信息系统需求分析的主要产出是什么？",
+      "options": [
+        "需求说明书",
+        "源代码",
+        "测试报告",
+        "部署日志"
+      ],
+      "published_at": "2026-12-01T08:00:00Z"
+    }
+  ]
+}

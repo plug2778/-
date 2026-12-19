@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "room": "DEMO",
+  "session": "demo-01",
+  "records": [
+    {
+      "question_id": "1",
+      "valid_count": 40,
+      "option_counts": [
+        26,
+        6,
+        4,
+        4
+      ],
+      "accuracy": 0.65
+    }
+  ]
+}
