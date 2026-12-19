@@ -11,6 +11,12 @@ function replaceBetween(start, end, replacement){
   s = s.slice(0,a) + replacement + s.slice(b);
 }
 s = s.replaceAll("isad_classflow_", "demo_isad_classflow_");
+replaceBetween('  function baseHref()', '  function isHomepage()', `
+  function baseHref(){ return "https://dsdh-ar.github.io/ISAD/html教材/"; }
+`);
+s = s.replace('      \'<div class="cf-practice-grid">\' + cards +',
+  `      '<p><a href="practice.html">打开本地练习</a> · 教材章节链接需联网。</p>' +
+      '<div class="cf-practice-grid">' + cards +`);
 s = s.replace('return {header:header, rows:rows, hasHeader:hasHeader, delimiter:delim};',
   `var sourceLines = String(text || "").split(/\\r?\\n/).map(function(line,i){ return {line:line, number:i+1}; })
       .filter(function(item){ return item.line.trim(); });

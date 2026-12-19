@@ -41,6 +41,15 @@ async function main(){
     throw Error("等待界面超时 "+expression);
   }
   await waitFor('!!document.querySelector("#cfToggle")');
+  const validationMs = await evaluate(`(()=>{
+    const rows=Array.from({length:500},(_,i)=>[String(90000000+i),"虚构学员","虚构专业"]);
+    const start=performance.now();
+    const result=ClassFlowEnhancements.validateRoster(rows,{学号:0,姓名:1,专业:2},[]);
+    if(result.some(r=>r.errors.length)) throw Error("校验失败");
+    return performance.now()-start;
+  })()`);
+  assert.ok(validationMs <= 1000);
+  console.log("通过：浏览器 500 行校验耗时 "+validationMs.toFixed(2)+" ms");
   await evaluate('document.querySelector("#cfToggle").click(); document.querySelector("[data-cf=roster]").click()');
   await waitFor('!!document.querySelector("[data-cf-modal=import]")');
   await evaluate('document.querySelector("[data-cf-modal=import]").click()');
@@ -52,16 +61,49 @@ async function main(){
   fs.writeFileSync(path.join(evidence,"名单校验.png"),Buffer.from(rosterShot.data,"base64"));
   await evaluate('document.querySelector("#cfConfirm").click()');
   assert.ok(await evaluate('ClassFlow.getRoster().学生.length === 1'));
+  assert.ok(await evaluate('document.querySelector(".cf-modal-title").textContent.includes("成功 1 行 / 跳过 2 行")'));
   console.log("通过：名单预览、重复与非法校验、确认导入");
   await evaluate('document.querySelector("[data-cf-modal=close]").click(); ClassFlowCloud.setIdentity("teacher","DEMO","虚构教师"); document.querySelector("[data-cf=live]").click()');
   await waitFor('!!document.querySelector("[data-stats]")');
   await evaluate('document.querySelector("[data-stats]").click()');
   await waitFor('!!document.querySelector("#cfExportStats")');
   assert.ok(await evaluate('document.querySelector(".cf-modal-body").textContent.includes("有效答卷 40")'));
+  const csv = await evaluate(`(async()=>{
+    let captured; const oldCreate=URL.createObjectURL, oldClick=HTMLAnchorElement.prototype.click;
+    URL.createObjectURL=b=>{captured=b; return "blob:captured";};
+    HTMLAnchorElement.prototype.click=function(){};
+    try { document.querySelector("#cfExportStats").click(); return await captured.text(); }
+    finally { URL.createObjectURL=oldCreate; HTMLAnchorElement.prototype.click=oldClick; }
+  })()`);
+  assert.ok(csv.includes("1,A,26,65.00%,65.00%"));
+  console.log("通过：统计 CSV 内容与页面一致");
   console.log("通过：教师统计页面与 CSV 导出按钮");
   const shot=await send("Page.captureScreenshot",{format:"png"});
   const dir=path.join(__dirname,"实测证据"); fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(path.join(dir,"答题统计.png"),Buffer.from(shot.data,"base64"));
+  await evaluate('document.querySelector(".cf-modal-close").click(); document.querySelector("[data-cf=roster]").click()');
+  await waitFor('!!document.querySelector("[data-status]")');
+  await evaluate(`{const el=document.querySelector("[data-status]"); el.value="迟到"; el.dispatchEvent(new Event("change",{bubbles:true}));}`);
+  assert.ok(await evaluate('ClassFlow.getRoster().学生[0].状态 === "迟到"'));
+  console.log("回归通过：名单与考勤标记");
+  await evaluate('document.querySelector(".cf-modal-close").click(); document.querySelector("[data-cf=export]").click()');
+  await waitFor('!!document.querySelector("[data-cf-modal=doUpload]")');
+  await evaluate('document.querySelector("[data-cf-modal=doUpload]").click()');
+  assert.ok(await evaluate('!!localStorage.getItem("demo_classflow_archive")'));
+  console.log("回归通过：离线归档入口与本地保存");
+  await evaluate('document.querySelector(".cf-modal-close").click(); document.querySelector("[data-cf=danmaku]").click()');
+  await waitFor('!!document.querySelector("#cfDanmakuText")');
+  await evaluate('document.querySelector("#cfDanmakuText").value="虚构测试弹幕"; document.querySelector("[data-cf-modal=send]").click()');
+  await waitFor('document.querySelector("#cfDanmaku").textContent.includes("虚构测试弹幕")');
+  await evaluate('document.querySelector("[data-cf-modal=stop]").click()');
+  console.log("回归通过：本地弹幕发送与关闭");
+  await evaluate('document.querySelector("[data-cf=practice]").click()');
+  await waitFor('!!document.querySelector(\'.cf-modal-body a[href="practice.html"]\')');
+  await send("Page.navigate",{url:"http://127.0.0.1:4173/practice.html"});
+  await waitFor('!!document.querySelector("#options button")');
+  await evaluate('document.querySelector("#options button").click()');
+  assert.ok(await evaluate('document.querySelector("#feedback").textContent === "回答正确"'));
+  console.log("回归通过：练习入口与本地答题反馈");
 }
 main().catch(e=>{console.error(e.stack,e.cause || "");process.exitCode=1;}).finally(()=>{
   if(ws) ws.close(); if(edge) edge.kill(); server.kill();

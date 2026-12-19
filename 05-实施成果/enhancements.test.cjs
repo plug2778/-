@@ -55,3 +55,11 @@ test("虚构样例与离线角色权限",async()=>{
   assert.equal((await c.fetchAnswers(1)).length,40);
   assert.equal((await c.fetchQuestions(0)).length,1);
 });
+test("500 行名单校验性能",()=>{
+  const rows=Array.from({length:500},(_,i)=>[String(90000000+i),"虚构学员","虚构专业"]);
+  const start=performance.now(), result=api.validateRoster(rows,map,[]);
+  const ms=performance.now()-start;
+  console.log("500 行校验耗时 "+ms.toFixed(2)+" ms");
+  assert.equal(result.filter(r=>r.errors.length===0).length,500);
+  assert.ok(ms<=1000,"目标为 1 秒内");
+});

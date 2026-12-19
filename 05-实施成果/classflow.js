@@ -44,10 +44,8 @@
   }
   function trim(v){ return String(v == null ? "" : v).trim(); }
   function byId(id){ return document.getElementById(id); }
-  function baseHref(){
-    try { return decodeURIComponent(location.pathname).indexOf("html教材") > -1 ? "" : "../html教材/"; }
-    catch(e){ return ""; }
-  }
+
+  function baseHref(){ return "https://dsdh-ar.github.io/ISAD/html教材/"; }
   function isHomepage(){
     return /index\.html$/.test(location.pathname) && decodeURIComponentSafe(location.pathname).indexOf("html教材") > -1;
   }
@@ -997,6 +995,7 @@
     }).join("");
     var body =
       '<p class="cf-sub">九章练习与实验入口均来自教材现有页面，点击即可打开。</p>' +
+      '<p><a href="practice.html">打开本地练习</a> · 教材章节链接需联网。</p>' +
       '<div class="cf-practice-grid">' + cards +
         '<a class="cf-practice-card" href="' + baseHref() + 'lab-redesign.html"><b>实验体系</b>抗 AI 代做四机制</a>' +
         '<a class="cf-practice-card" href="' + baseHref() + 'project-packs.html"><b>场景项目包</b>三套贯穿式项目</a>' +
